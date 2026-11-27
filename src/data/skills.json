@@ -1,0 +1,160 @@
+{
+  "categories": [
+    {
+      "id": "all",
+      "label": "All Capabilities"
+    },
+    {
+      "id": "web",
+      "label": "Websites & UI Craft"
+    },
+    {
+      "id": "mobile",
+      "label": "Mobile & Offline"
+    },
+    {
+      "id": "backend",
+      "label": "Data, IoT & Cloud"
+    },
+    {
+      "id": "commerce",
+      "label": "Commerce & Automation"
+    },
+    {
+      "id": "security",
+      "label": "Security & Quality"
+    }
+  ],
+  "skills": [
+    {
+      "id": "design-systems",
+      "category": "web",
+      "categoryLabel": "Websites & UI Craft",
+      "name": "Web Design, Accessibility & Design Systems",
+      "tools": ["Semantic HTML5", "Modern CSS", "Tailwind CSS", "Storybook 10", "WCAG / ARIA"],
+      "businessBenefit": "Your site looks unmistakable, reads clearly on any phone, and stays welcoming for every customer.",
+      "depthLevel": "Core Studio Pillar",
+      "projects": ["phekong", "template-library", "nsc-maths", "bridge5-nqf", "politibru", "senatla-trading-26", "well-of-christ"]
+    },
+    {
+      "id": "react-next",
+      "category": "web",
+      "categoryLabel": "Websites & UI Craft",
+      "name": "React 19, Next.js 15/16 & TypeScript",
+      "tools": ["React 19", "Next.js App Router", "TypeScript", "Vite 6–8", "Server Components"],
+      "businessBenefit": "Fast page loads, clean interactive tools, and software that can grow from a storefront into a full platform.",
+      "depthLevel": "Production Proven",
+      "projects": ["golden-grace", "phekong", "sankofa-water", "umkhuseli", "computer-mastery", "computelab-ebm", "bridge5-nqf", "template-library", "well-of-christ"]
+    },
+    {
+      "id": "angular-ionic",
+      "category": "web",
+      "categoryLabel": "Websites & UI Craft",
+      "name": "Angular 22 & Enterprise Portals",
+      "tools": ["Angular 22", "Ionic 8", "RxJS", "Modular Configs", "Role-Based UI"],
+      "businessBenefit": "Structured, long-lived dashboards built for teams that need strict permissions and clear workflows.",
+      "depthLevel": "Enterprise Proven",
+      "projects": ["senatla-ops", "senatla-trading-26"]
+    },
+    {
+      "id": "pwa-offline",
+      "category": "mobile",
+      "categoryLabel": "Mobile & Offline",
+      "name": "Offline-First PWAs & Low-Data Engineering",
+      "tools": ["Service Workers", "IndexedDB", "localStorage", "Cache-First Shells", "Web Manifests"],
+      "businessBenefit": "Customers and staff can keep working through load shedding, rural signal drops, or zero mobile data.",
+      "depthLevel": "Core Studio Pillar",
+      "projects": ["golden-grace", "sankofa-water", "umkhuseli", "computelab-ebm", "politibru", "well-of-christ"]
+    },
+    {
+      "id": "mobile-native",
+      "category": "mobile",
+      "categoryLabel": "Mobile & Offline",
+      "name": "Native Android & Cross-Platform Mobile",
+      "tools": ["Kotlin 2.1", "Jetpack Compose", "Capacitor 8", "Camera & GPS Hooks", "Android & iOS"],
+      "businessBenefit": "True mobile apps that use the phone camera, GPS, and secure hardware when a website alone isn't enough.",
+      "depthLevel": "Multi-Platform",
+      "projects": ["senatla-ops", "umkhuseli"]
+    },
+    {
+      "id": "supabase-postgres",
+      "category": "backend",
+      "categoryLabel": "Data, IoT & Cloud",
+      "name": "PostgreSQL, Supabase & Row-Level Security",
+      "tools": ["Supabase", "PostgreSQL 15", "PL/pgSQL", "RLS Policies", "SQLite"],
+      "businessBenefit": "Your business data stays organised, backed up, and strictly separated by who is allowed to see what.",
+      "depthLevel": "Production Proven",
+      "projects": ["phekong", "senatla-ops", "sankofa-water", "computer-mastery", "nsc-maths"]
+    },
+    {
+      "id": "iot-geospatial",
+      "category": "backend",
+      "categoryLabel": "Data, IoT & Cloud",
+      "name": "Geospatial Mapping (PostGIS) & IoT Telemetry",
+      "tools": ["PostGIS", "LoRaWAN EU868", "ChirpStack v4", "ESP32-C3 Spec", "15m Geofencing"],
+      "businessBenefit": "Connect physical field sites, sensors, and maps directly to accountable team actions.",
+      "depthLevel": "Specialist R&D",
+      "projects": ["sankofa-water"]
+    },
+    {
+      "id": "commerce-paystack",
+      "category": "commerce",
+      "categoryLabel": "Commerce & Automation",
+      "name": "E-Commerce, Payments & WhatsApp Workflows",
+      "tools": ["Paystack", "Apple Pay / Ozow / EFT", "WhatsApp Dispatch", "Inventory & Bookings", "Schema.org SEO"],
+      "businessBenefit": "Let customers pay easily with methods South Africans trust and receive instant order updates on WhatsApp.",
+      "depthLevel": "Revenue Proven",
+      "projects": ["golden-grace", "phekong"]
+    },
+    {
+      "id": "python-costing",
+      "category": "commerce",
+      "categoryLabel": "Commerce & Automation",
+      "name": "Python Engineering & Financial Costing Models",
+      "tools": ["Python 3.10+", "OpenPyXL", "Dynamic Excel Waterfalls", "Content Generators", "Formula Auditing"],
+      "businessBenefit": "Turn days of manual spreadsheet quoting and document creation into repeatable, zero-error automation.",
+      "depthLevel": "Industrial Grade",
+      "projects": ["cost-model", "computer-mastery"]
+    },
+    {
+      "id": "automation-reporting",
+      "category": "commerce",
+      "categoryLabel": "Commerce & Automation",
+      "name": "Audit Exports, PDFs & Internal CLI Tooling",
+      "tools": ["ExcelJS", "jsPDF", "Sharp Media Pipeline", "Custom Node CLIs", "Policy Generators"],
+      "businessBenefit": "Generate clean invoices, compliance PDFs, and management spreadsheets automatically from real records.",
+      "depthLevel": "Production Proven",
+      "projects": ["senatla-ops", "cost-model", "template-library"]
+    },
+    {
+      "id": "edtech-diagnostics",
+      "category": "commerce",
+      "categoryLabel": "Commerce & Automation",
+      "name": "Diagnostic Learning & Assessment Systems",
+      "tools": ["Step-Lab Remediation", "Critic-Loop Telemetry", "NATED / CAT / NSC", "Lecturer Gates", "QCTO / NQF Mapping"],
+      "businessBenefit": "Educational platforms that diagnose real learner gaps instead of merely repeating quizzes.",
+      "depthLevel": "Core Studio Pillar",
+      "projects": ["computer-mastery", "nsc-maths", "computelab-ebm", "bridge5-nqf"]
+    },
+    {
+      "id": "crypto-privacy",
+      "category": "security",
+      "categoryLabel": "Security & Quality",
+      "name": "Encryption, Privacy & POPIA-Aware Design",
+      "tools": ["AES-256-GCM", "HMAC-SHA256 Blind Index", "Android StrongBox", "RBAC", "Honeypot & Rate Limits"],
+      "businessBenefit": "Customer details and sensitive operational records stay protected—even at database and device level.",
+      "depthLevel": "Security Hardened",
+      "projects": ["golden-grace", "umkhuseli", "senatla-ops", "senatla-trading-26"]
+    },
+    {
+      "id": "automated-testing",
+      "category": "security",
+      "categoryLabel": "Security & Quality",
+      "name": "Automated Testing, E2E & Release Gates",
+      "tools": ["Vitest & Jest", "Playwright & Cypress", "Node Test Runner", "Robolectric", "GitHub Actions CI/CD"],
+      "businessBenefit": "Every feature is verified before launch so updates don't break what your business relies on.",
+      "depthLevel": "92%+ Proven",
+      "projects": ["golden-grace", "phekong", "senatla-ops", "sankofa-water", "umkhuseli", "cost-model", "computer-mastery", "nsc-maths", "politibru", "template-library"]
+    }
+  ]
+}

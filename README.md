@@ -1,30 +1,26 @@
 # Sankofa Digital ZA Website
 
-Multi-page static business website for Sankofa Digital ZA.
+Multi-page static business website for **Sankofa Digital ZA**, led by Executive Director **Ntula Otto Thoso**.
 
 ## Structure
 
-- `dist/index.html` is the home page.
-- `dist/services.html` describes the studio offer.
-- `dist/work.html` presents five public-safe product summaries.
-- `dist/about.html`, `dist/process.html` and `dist/contact.html` explain the studio and conversion path.
-- `dist/privacy.html` and `dist/terms.html` provide launch-ready legal information for the current static implementation.
-- `dist/assets/css/styles.css` contains the responsive design system.
-- `dist/assets/js/main.js` controls navigation, reveal behaviour and prepared email or WhatsApp enquiries.
+- `src/data/site.json`, `src/data/projects.json`, `src/data/skills.json` — Structured studio content, 14 showcased builds across accessible repositories, and company-wide skills matrix.
+- `src/styles/main.css` & `src/scripts/app.js` — Responsive warm obsidian & cream design system and accessible interactive controls.
+- `scripts/build-site.mjs` — Compiles the static site cleanly into `dist/`.
+- `scripts/validate-site.mjs` — Validates HTML landmarks, links, assets, project/skill counts, and content boundaries across `dist/`.
+- `dist/` — Static build output served by Vercel (`vercel.json`) and `.openai/hosting.json`.
 
-## Contact behaviour
+## Build & Verify
 
-The website does not store enquiry data. The contact form opens the visitor's email application or WhatsApp with a prepared message. If a server-side form or CRM is added later, update the privacy notice before launch.
+```sh
+node scripts/build-site.mjs
+node scripts/validate-site.mjs
+```
 
-## Product claim policy
+## Local Preview
 
-Portfolio copy distinguishes controlled pilots, internal systems, MVPs and evaluation products. Do not add delivery counts, customer counts, testimonials or production claims without supporting evidence and publication approval.
+Serve `dist/` with a local static server:
 
-## Hosting
-
-The Sites project identity and static directory are declared in `.openai/hosting.json`. Publish the `dist` directory through the Sites workflow after checks and source synchronization.
-
-## Local preview
-
-Serve the project root and open `/dist/`, or serve the `dist` directory directly with a local static server. Do not open the HTML files directly when checking navigation and form behaviour.
-Run python server: `python -m http.server`
+```sh
+python -m http.server 8080 --directory dist
+```

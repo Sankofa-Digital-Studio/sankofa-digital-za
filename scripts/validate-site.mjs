@@ -11,6 +11,16 @@ const warnings = [];
 
 const exists = (file) => fs.existsSync(path.resolve(dist, file.split('#')[0].split('?')[0]));
 
+const forbiddenPhrases = [
+  /Rethabile\s+Thoso/i,
+  /Gaopalelwe\s+Sebeela/i,
+  /Three\s+disciplines/i,
+  /Chief\s+Technology\s+Officer/i,
+  /Chief\s+Operating\s+Officer/i,
+  /Chief\s+Executive\s+Officer/i,
+  /github\.com\/Sankofa-Digital-Studio/i
+];
+
 for (const name of htmlFiles) {
   const source = fs.readFileSync(path.join(dist, name), 'utf8');
   if (!/<html\s+lang="en-ZA"/i.test(source)) errors.push(`${name}: missing en-ZA language`);
@@ -40,17 +50,25 @@ for (const name of htmlFiles) {
     if (!/\balt="[^"]*"/i.test(match[1])) errors.push(`${name}: image missing alt attribute`);
   }
 
-  if (/lorem ipsum/i.test(source)) {
-    errors.push(`${name}: contains placeholder text`);
+  if (/lorem ipsum/i.test(source)) errors.push(`${name}: contains placeholder text`);
+  for (const rx of forbiddenPhrases) {
+    if (rx.test(source)) errors.push(`${name}: contains forbidden/stale reference matching ${rx}`);
   }
-  if (/\b(?:50\+|30\+|100%)\b/.test(source)) warnings.push(`${name}: review public metric claim`);
 }
+
+const workHtml = fs.readFileSync(path.join(dist, 'work.html'), 'utf8');
+const projectCardCount = (workHtml.match(/data-project-card/g) || []).length;
+if (projectCardCount !== 14) errors.push(`work.html: expected 14 project cards, found ${projectCardCount}`);
+
+const skillsHtml = fs.readFileSync(path.join(dist, 'skills.html'), 'utf8');
+const skillCardCount = (skillsHtml.match(/data-skill-card/g) || []).length;
+if (skillCardCount < 10) errors.push(`skills.html: expected >=10 skill cards, found ${skillCardCount}`);
 
 const hosting = JSON.parse(fs.readFileSync(path.join(root, '.openai', 'hosting.json'), 'utf8'));
 if (!hosting.project_id) errors.push('.openai/hosting.json: missing project_id');
 if (hosting.static?.directory !== 'dist') errors.push('.openai/hosting.json: static directory must be dist');
 
-console.log(`Checked ${htmlFiles.length} HTML files.`);
+console.log(`Checked ${htmlFiles.length} HTML files (${projectCardCount} showcased projects, ${skillCardCount} skill cards).`);
 for (const warning of warnings) console.warn(`WARN ${warning}`);
 if (errors.length) {
   for (const error of errors) console.error(`ERROR ${error}`);

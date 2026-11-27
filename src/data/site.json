@@ -1,0 +1,41 @@
+{
+  "brand": {
+    "name": "Sankofa Digital ZA",
+    "shortName": "SANKOFA DIGITAL",
+    "suffix": "ZA",
+    "tagline": "Warm digital homes. Uncompromising systems.",
+    "proverb": "Se wo were fi na wosankofa a yenkyi",
+    "proverbTranslation": "It is not a taboo to return for what you forgot.",
+    "email": "sankofa.digital.studios@gmail.com",
+    "phone": "+27 75 465 4865",
+    "phoneHref": "+27754654865",
+    "whatsappUrl": "https://wa.me/27754654865",
+    "location": "South Africa"
+  },
+  "leadership": {
+    "name": "Ntula Otto Thoso",
+    "role": "Executive Director & Founder",
+    "subtitle": "Executive Director · Systems Specialist · Full-Stack Engineer · Educator",
+    "education": "BComp / BSc · Belgium Campus ITversity, Pretoria",
+    "quote": "Whether you are opening a neighbourhood coffee shop or coordinating teams across sites, technology should feel like an open door—never a locked room of jargon.",
+    "bioShort": "Ntula Otto Thoso leads Sankofa Digital ZA as Executive Director, bringing together software engineering, systems analysis, business operations, and teaching. Every build starts by listening to the people who will actually use it.",
+    "bioFull": "Ntula Otto Thoso works where teaching, software engineering, and practical business problem-solving meet. Holding a BComp / BSc from Belgium Campus ITversity in Pretoria, he has architected everything from artisanal e-commerce storefronts and mobile-first study hubs to encrypted safety tools, municipal IoT telemetry prototypes, and multi-million-rand industrial costing models."
+  },
+  "storyVisionMission": {
+    "storyTitle": "Built for the way real people work and live",
+    "story": [
+      "Sankofa Digital ZA started from a simple observation: too many local business owners—a coffee shop wanting regulars to find their menu, a family brand selling raw honey, a clinic managing bookings—are either sold slow, generic templates or spoken to in confusing technical jargon.",
+      "At the same time, South African teams and communities face real operating conditions: mobile-first users, tight data budgets, uneven signal, load shedding, and strict accountability rules. We built Sankofa Digital ZA to bridge both worlds—treating a local shop's website with the same engineering care as a field operations platform."
+    ],
+    "vision": "A South Africa and continent where every ambitious business, educator, and community owns digital tools that feel effortless to use, honour their identity, and match the highest global engineering standards.",
+    "mission": "To listen before we code, preserve what already works in your business or workflow, and craft fast, secure, maintainable digital products—from a welcoming neighbourhood storefront to mission-critical platforms."
+  },
+  "nav": [
+    { "href": "index.html", "label": "Home" },
+    { "href": "work.html", "label": "Our Work" },
+    { "href": "skills.html", "label": "Skills Matrix" },
+    { "href": "services.html", "label": "Services" },
+    { "href": "about.html", "label": "About & Story" },
+    { "href": "contact.html", "label": "Contact" }
+  ]
+}

@@ -1,4 +1,8 @@
 {
+  "redirects": [
+    { "source": "/team.html", "destination": "/ntula-otto-thoso.html", "permanent": false },
+    { "source": "/team", "destination": "/ntula-otto-thoso.html", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/", "destination": "/dist/index.html" },
     { "source": "/(.*)", "destination": "/dist/$1" }
