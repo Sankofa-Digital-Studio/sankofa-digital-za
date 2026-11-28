@@ -1000,6 +1000,18 @@ const pages = [
     includeDialog: true
   },
   {
+    file: 'pilot-studio.html',
+    title: 'Pilot Studio | Sankofa Digital ZA',
+    description: 'Explore the studio archive of skills, technology and proofs of concept. Owner access is required.',
+    activeHref: 'pilot-studio.html',
+    body: `
+      <section class="section"><div class="container">
+        <h1>Pilot Studio</h1>
+        <p>Explore the competencies, technologies and proof of concept behind Sankofa projects. The archive requires owner access.</p>
+        <a class="button" href="https://sankofa-za-capability-catalogue.regalsnail34.chatgpt.site/">Open Pilot Studio</a>
+      </div></section>`
+  },
+  {
     file: 'skills.html',
     title: 'Company Skills Matrix | Sankofa Digital ZA',
     description: 'Company-wide engineering and design skills matrix synthesized across all Sankofa Digital ZA projects and repositories.',
@@ -1066,7 +1078,8 @@ const pages = [
 ];
 
 for (const page of pages) {
-  fs.writeFileSync(path.join(distDir, page.file), wrapPage(page), 'utf8');
+  const html = wrapPage(page);
+  fs.writeFileSync(path.join(distDir, page.file), page.file === 'pilot-studio.html' ? html.replace(/[ \t]+$/gm, '') : html, 'utf8');
 }
 fs.writeFileSync(path.join(distDir, 'team.html'), teamRedirectHtml, 'utf8');
 

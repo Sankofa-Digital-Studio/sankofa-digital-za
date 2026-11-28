@@ -33,6 +33,7 @@
   "nav": [
     { "href": "index.html", "label": "Home" },
     { "href": "work.html", "label": "Our Work" },
+    { "href": "pilot-studio.html", "label": "Pilot Studio" },
     { "href": "skills.html", "label": "Skills Matrix" },
     { "href": "services.html", "label": "Services" },
     { "href": "about.html", "label": "About & Story" },
