@@ -139,7 +139,7 @@ const renderProjectVisual = (project) => {
             (n, i) => `
           <div class="visual-diagram-row">
             <span>0${i + 1} · ${esc(n)}</span>
-            <span class="visual-diagram-pill">${i === nodes.length - 1 ? esc(project.status) : 'Verified'}</span>
+            <span class="visual-diagram-pill">${i === nodes.length - 1 ? esc(project.status) : 'Design step'}</span>
           </div>`
           )
           .join('')}
@@ -235,7 +235,7 @@ const homeBody = `
           <img src="assets/icons/sankofa-bird.svg" alt="" width="20" height="20">
           <span>Sankofa Digital ZA · Built for Everyone</span>
         </div>
-        <h1>Go back. <em>Build wisely.</em> Move forward.</h1>
+        <h1>Complex problems. <em>Meaningful digital solutions.</em></h1>
         <div class="hero-proverb">
           “<em>${esc(site.brand.proverb)}</em>” — ${esc(site.brand.proverbTranslation)}
         </div>
@@ -244,7 +244,7 @@ const homeBody = `
         </p>
         <div class="button-row">
           <a class="button" href="#fit-finder">What Are You Building? <span aria-hidden="true">→</span></a>
-          <a class="button button-ghost" href="work.html">Explore All 14 Projects</a>
+          <a class="button button-ghost" href="work.html">Explore Our Work</a>\n          <a class="button button-ghost" href="pilot-studio.html">Visit Pilot Studio</a>
         </div>
         <div class="hero-trust-strip">
           <div class="hero-trust-item"><strong>14 Builds</strong><span>Commerce, Ops, EdTech &amp; Civic</span></div>
@@ -1002,13 +1002,33 @@ const pages = [
   {
     file: 'pilot-studio.html',
     title: 'Pilot Studio | Sankofa Digital ZA',
-    description: 'Explore the studio archive of skills, technology and proofs of concept. Owner access is required.',
+    description: 'Professional engineering portfolio, career pathways and public-safe project evidence.',
     activeHref: 'pilot-studio.html',
     body: `
-      <section class="section"><div class="container">
-        <h1>Pilot Studio</h1>
-        <p>Explore the competencies, technologies and proof of concept behind Sankofa projects. The archive requires owner access.</p>
-        <a class="button" href="https://sankofa-za-capability-catalogue.regalsnail34.chatgpt.site/">Open Pilot Studio</a>
+      <section class="page-hero"><div class="container">
+        <p class="eyebrow">Engineering portfolio · Ntula Otto Thoso</p>
+        <h1>Where business problems become <em>engineered solutions.</em></h1>
+        <p class="lede">Explore software engineering, business intelligence, systems analysis and technical education through documented project work.</p>
+        <div class="button-row"><a class="button" href="#pathways">Explore career pathways</a><a class="button button-ghost" href="https://www.linkedin.com/in/ntula-thoso-142232137">LinkedIn profile</a></div>
+      </div></section>
+      <section class="section section-light" id="pathways"><div class="container">
+        <h2>Professional pathways</h2>
+        <div class="portfolio-pathways">
+          <article><h3>Software engineering &amp; architecture</h3><p>Angular, React, TypeScript, APIs and domain boundaries.</p><a href="#operations">Enterprise operations dossier</a></article>
+          <article><h3>Data &amp; business intelligence</h3><p>Python, SQL, financial modelling and analytical validation.</p><a href="#costing">Commercial intelligence dossier</a></article>
+          <article><h3>Business analysis &amp; transformation</h3><p>Requirements, process mapping, approvals and evidence.</p><a href="#operations">Operational workflow dossier</a></article>
+          <article><h3>Technical education &amp; ICT</h3><p>Diagnostic assessment, remediation and offline learning.</p><a href="#learning">Learning architecture dossier</a></article>
+        </div>
+      </div></section>
+      <section class="section section-stone"><div class="container">
+        <h2>Engineering dossiers</h2><p>Documentation-derived summaries, not independent runtime verification.</p>
+        <div class="portfolio-pathways">
+          <article id="operations"><p class="eyebrow">Internal platform</p><h3>Senatla Ops</h3><p>Angular and Ionic workspaces → domain validation → persistence gateways → PostgreSQL authorisation and audit evidence.</p><a href="https://senatla-ops.vercel.app/landing">Public overview</a></article>
+          <article id="costing"><p class="eyebrow">Repository documentation</p><h3>Commercial costing engine</h3><p>Structured parameters → Python workbook generation → dynamic financial formulas → formula audit. Client financial data excluded.</p></article>
+          <article id="learning"><p class="eyebrow">Local formative practice</p><h3>ComputeLab</h3><p>Diagnostic → rubric scoring → targeted recovery → practical proof → reassessment. Shared cohort persistence remains a pilot requirement.</p></article>
+          <article><p class="eyebrow">Prototype</p><h3>Water PWA</h3><p>Telemetry → map-based triage → repair evidence. Municipal production acceptance is not verified.</p></article>
+        </div>
+        <div class="button-row"><a class="button" href="work.html">Explore company projects</a><a class="button button-ghost" href="ntula-otto-thoso.html">Founder profile</a></div>
       </div></section>`
   },
   {
@@ -1087,6 +1107,7 @@ fs.writeFileSync(path.join(distDir, 'team.html'), teamRedirectHtml, 'utf8');
 const sitemapUrls = [
   '',
   'work.html',
+  'pilot-studio.html',
   'skills.html',
   'services.html',
   'about.html',
