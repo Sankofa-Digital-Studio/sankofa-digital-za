@@ -1,12 +1,28 @@
 {
   "redirects": [
-    { "source": "/pilot-studio", "destination": "https://sankofa-za-capability-catalogue.regalsnail34.chatgpt.site/", "permanent": false },
-    { "source": "/pilot-studio.html", "destination": "https://sankofa-za-capability-catalogue.regalsnail34.chatgpt.site/", "permanent": false },
-    { "source": "/team.html", "destination": "/ntula-otto-thoso.html", "permanent": false },
-    { "source": "/team", "destination": "/ntula-otto-thoso.html", "permanent": false }
+    {
+      "source": "/team.html",
+      "destination": "/ntula-otto-thoso.html",
+      "permanent": false
+    },
+    {
+      "source": "/team",
+      "destination": "/ntula-otto-thoso.html",
+      "permanent": false
+    }
   ],
   "rewrites": [
-    { "source": "/", "destination": "/dist/index.html" },
-    { "source": "/(.*)", "destination": "/dist/$1" }
+    {
+      "source": "/",
+      "destination": "/dist/index.html"
+    },
+    {
+      "source": "/pilot-studio",
+      "destination": "/dist/pilot-studio.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/dist/$1"
+    }
   ]
 }
