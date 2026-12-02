@@ -1105,3 +1105,5 @@ dialog.arch-dialog::backdrop {
   .lens-tabs, .arch-flow-strip, .dialog-cols, .fit-deliverables { grid-template-columns: 1fr; }
   .projects-grid, .skills-grid, .cards-3, .cards-2, .fit-grid, .contact-form, .footer-grid { grid-template-columns: 1fr; }
 }
+
+.portfolio-pathways{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin-block:1.5rem}.portfolio-pathways article{min-width:0;padding:clamp(1rem,3vw,2rem);border:1px solid #c9c5b9;border-radius:12px;background:#fff;color:#182b23;overflow-wrap:anywhere;scroll-margin-top:7rem}.portfolio-pathways article p{color:#43574b}.portfolio-pathways article a{display:inline-block;color:#24543d;text-decoration:underline;padding-block:.6rem}@media(min-width:900px){.portfolio-pathways{grid-template-columns:repeat(2,minmax(0,1fr))}}
