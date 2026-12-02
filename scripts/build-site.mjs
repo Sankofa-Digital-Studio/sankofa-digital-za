@@ -64,6 +64,8 @@ const renderFooter = () => `
         <div class="footer-links">
           <a href="work.html">Our Work (14 Projects)</a>
           <a href="skills.html">Skills Matrix</a>
+          <a href="pilot-studio.html">Pilot Studio</a>
+          <a href="design-system.html">Visual Template Library</a>
           <a href="services.html">Services</a>
           <a href="process.html">Delivery Process</a>
         </div>
@@ -245,10 +247,11 @@ const homeBody = `
         <div class="button-row">
           <a class="button" href="#fit-finder">What Are You Building? <span aria-hidden="true">→</span></a>
           <a class="button button-ghost" href="work.html">Explore Our Work</a>\n          <a class="button button-ghost" href="pilot-studio.html">Visit Pilot Studio</a>
+          <a class="button button-ghost" href="design-system.html">Explore Design System</a>
         </div>
         <div class="hero-trust-strip">
           <div class="hero-trust-item"><strong>14 Builds</strong><span>Commerce, Ops, EdTech &amp; Civic</span></div>
-          <div class="hero-trust-item"><strong>100% Custom</strong><span>From 5-page sites to IoT</span></div>
+          <div class="hero-trust-item"><strong>Reusable design</strong><span>Explore our component library</span></div>
           <div class="hero-trust-item"><strong>Direct Leadership</strong><span>Work with Ntula Otto Thoso</span></div>
         </div>
       </div>
@@ -1032,6 +1035,24 @@ const pages = [
       </div></section>`
   },
   {
+    file: 'design-system.html',
+    title: 'Visual Template Library | Sankofa Digital ZA',
+    description: 'Explore reusable React components and the engineering principles behind the Sankofa design system.',
+    activeHref: 'design-system.html',
+    body: `
+      <section class="page-hero"><div class="container">
+        <p class="eyebrow">The Engineering Paradox · Design systems</p>
+        <h1>Centralise knowledge. <em>Distribute improvement.</em></h1>
+        <p class="lede">React leaves many architectural conventions to the engineer. Our design system is an exercise in establishing those conventions deliberately.</p>
+        <div class="button-row"><a class="button" href="https://sankofa-visual-template-library.vercel.app">Explore the interactive component library</a><a class="button button-ghost" href="pilot-studio.html">Explore professional evidence</a></div>
+      </div></section>
+      <section class="section section-light"><div class="container"><h2>Engineering principles</h2><div class="portfolio-pathways">
+        <article><h3>Responsive by design</h3><p>Layouts should adapt to available space, not compress content into unreadable cards.</p></article>
+        <article><h3>Reusable knowledge</h3><p>Shared component contracts make improvements available to consuming applications.</p></article>
+        <article><h3>Evidence before claims</h3><p>The library is independently hosted. Direct package consumption by this website remains planned.</p></article>
+      </div></div></section>`
+  },
+  {
     file: 'skills.html',
     title: 'Company Skills Matrix | Sankofa Digital ZA',
     description: 'Company-wide engineering and design skills matrix synthesized across all Sankofa Digital ZA projects and repositories.',
@@ -1108,6 +1129,7 @@ const sitemapUrls = [
   '',
   'work.html',
   'pilot-studio.html',
+  'design-system.html',
   'skills.html',
   'services.html',
   'about.html',
