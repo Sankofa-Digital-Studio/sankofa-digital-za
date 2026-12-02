@@ -24,3 +24,17 @@ Serve `dist/` with a local static server:
 ```sh
 python -m http.server 8080 --directory dist
 ```
+
+## SD-01 — Baseline reconciliation (2026-12-02)
+
+The `review/portfolio-gateway` branch already contains five commits ahead of main at inspection. It adds a design-system route and corrects the qualification wording; the generator no longer contains the literal `Verified` label. Preserve this work rather than restarting the redesign.
+
+Main baseline: `1d3807c37cb93e223cdc5de233149fc94fecdfd7`. Dev diverged (six ahead, one behind); do not overwrite it. `review/public-portfolio` was identical to main.
+
+### Three-pass review
+
+- Engineering: branch comparison and source inspection completed; static generator retained pending actual shared-component integration.
+- Product: existing gateway and qualification corrections identified; mobile layout and public claims require further review.
+- Verification: build, browser tests, deployment and branch reconciliation remain unverified. This is an audit checkpoint, not a released version or owner sign-off.
+
+Next: reconcile dev, validate the existing gateway patch, establish version baseline, then complete SD-02 through SD-10 with individual evidence-backed releases.
