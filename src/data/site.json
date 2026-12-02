@@ -16,10 +16,10 @@
     "name": "Ntula Otto Thoso",
     "role": "Executive Director & Founder",
     "subtitle": "Executive Director · Systems Specialist · Full-Stack Engineer · Educator",
-    "education": "BComp / BSc · Belgium Campus ITversity, Pretoria",
+    "education": "Bachelor of Computing (Business Intelligence), Belgium Campus ITversity",
     "quote": "Whether you are opening a neighbourhood coffee shop or coordinating teams across sites, technology should feel like an open door—never a locked room of jargon.",
     "bioShort": "Ntula Otto Thoso leads Sankofa Digital ZA as Executive Director, bringing together software engineering, systems analysis, business operations, and teaching. Every build starts by listening to the people who will actually use it.",
-    "bioFull": "Ntula Otto Thoso works where teaching, software engineering, and practical business problem-solving meet. Holding a BComp / BSc from Belgium Campus ITversity in Pretoria, he has architected everything from artisanal e-commerce storefronts and mobile-first study hubs to encrypted safety tools, municipal IoT telemetry prototypes, and multi-million-rand industrial costing models."
+    "bioFull": "Ntula Otto Thoso works where teaching, software engineering, and practical business problem-solving meet. Holding a Bachelor of Computing specialising in Business Intelligence from Belgium Campus ITversity in Pretoria, he has architected everything from artisanal e-commerce storefronts and mobile-first study hubs to encrypted safety tools, municipal IoT telemetry prototypes, and multi-million-rand industrial costing models."
   },
   "storyVisionMission": {
     "storyTitle": "Built for the way real people work and live",
@@ -31,12 +31,37 @@
     "mission": "To listen before we code, preserve what already works in your business or workflow, and craft fast, secure, maintainable digital products—from a welcoming neighbourhood storefront to mission-critical platforms."
   },
   "nav": [
-    { "href": "index.html", "label": "Home" },
-    { "href": "work.html", "label": "Our Work" },
-    { "href": "pilot-studio.html", "label": "Pilot Studio" },
-    { "href": "skills.html", "label": "Skills Matrix" },
-    { "href": "services.html", "label": "Services" },
-    { "href": "about.html", "label": "About & Story" },
-    { "href": "contact.html", "label": "Contact" }
+    {
+      "href": "index.html",
+      "label": "Home"
+    },
+    {
+      "href": "work.html",
+      "label": "Our Work"
+    },
+    {
+      "href": "pilot-studio.html",
+      "label": "Pilot Studio"
+    },
+    {
+      "href": "design-system.html",
+      "label": "Design System"
+    },
+    {
+      "href": "skills.html",
+      "label": "Skills Matrix"
+    },
+    {
+      "href": "services.html",
+      "label": "Services"
+    },
+    {
+      "href": "about.html",
+      "label": "About & Story"
+    },
+    {
+      "href": "contact.html",
+      "label": "Contact"
+    }
   ]
 }
