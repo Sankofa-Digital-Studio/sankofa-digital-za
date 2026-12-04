@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Senatla Ops",
+    "maturity": "Internal platform",
+    "summary": "Field operations and review workflows documented in the public overview."
+  },
+  {
+    "name": "ComputeLab",
+    "maturity": "Pilot",
+    "summary": "Browser-local formative practice and targeted recovery. Shared cohort persistence remains a pilot requirement."
+  },
+  {
+    "name": "Water PWA",
+    "maturity": "Prototype",
+    "summary": "A telemetry and repair-evidence demonstration. Municipal production acceptance remains unverified."
+  }
+]

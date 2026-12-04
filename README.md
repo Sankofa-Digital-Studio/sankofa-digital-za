@@ -17,6 +17,12 @@ node scripts/build-site.mjs
 node scripts/validate-site.mjs
 ```
 
+The deployment command in `vercel.json` builds the design-system lab before
+rendering and validating the site. The lab build fetches a pinned Visual
+Template Library commit, installs from its lockfile, and consumes the packed
+`@sankofa/ui` entry points. Vercel serves only `dist/`. The static build above
+also supports offline editing and renders the project evidence as plain HTML.
+
 ## Local Preview
 
 Serve `dist/` with a local static server:

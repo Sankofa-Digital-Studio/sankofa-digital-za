@@ -1,4 +1,7 @@
 {
+  "installCommand": "",
+  "buildCommand": "node scripts/build-portfolio-lab.mjs && node scripts/build-site.mjs --with-portfolio-lab && node scripts/validate-site.mjs --require-portfolio-lab",
+  "outputDirectory": "dist",
   "redirects": [
     {
       "source": "/team.html",
@@ -13,16 +16,8 @@
   ],
   "rewrites": [
     {
-      "source": "/",
-      "destination": "/dist/index.html"
-    },
-    {
       "source": "/pilot-studio",
-      "destination": "/dist/pilot-studio.html"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/dist/$1"
+      "destination": "/pilot-studio.html"
     }
   ]
 }
