@@ -1105,3 +1105,37 @@ dialog.arch-dialog::backdrop {
   .lens-tabs, .arch-flow-strip, .dialog-cols, .fit-deliverables { grid-template-columns: 1fr; }
   .projects-grid, .skills-grid, .cards-3, .cards-2, .fit-grid, .contact-form, .footer-grid { grid-template-columns: 1fr; }
 }
+
+.portfolio-pathways{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin-block:1.5rem}.portfolio-pathways article{min-width:0;padding:clamp(1rem,3vw,2rem);border:1px solid #c9c5b9;border-radius:12px;background:#fff;color:#182b23;overflow-wrap:anywhere;scroll-margin-top:7rem}.portfolio-pathways article p{color:#43574b}.portfolio-pathways article a{display:inline-block;color:#24543d;text-decoration:underline;padding-block:.6rem}@media(min-width:900px){.portfolio-pathways{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#portfolio-lab { scroll-margin-top: 7rem; }
+.portfolio-lab-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-block: 1rem;
+}
+.portfolio-lab-filters .portfolio-lab-button { min-height: 44px; }
+.portfolio-lab-filters .portfolio-lab-button:focus-visible {
+  outline: 3px solid #24543d;
+  outline-offset: 3px;
+}
+.portfolio-lab-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.9rem;
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+.portfolio-lab-cards li {
+  border: 1px solid #c9c5b9;
+  border-radius: 12px;
+  background: #fff;
+  color: #182b23;
+  padding: 1.15rem;
+}
+.portfolio-lab-cards .portfolio-lab-maturity {
+  color: #24543d;
+  font-weight: 700;
+}

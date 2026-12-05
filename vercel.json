@@ -1,12 +1,23 @@
 {
+  "installCommand": "",
+  "buildCommand": "node scripts/build-portfolio-lab.mjs && node scripts/build-site.mjs --with-portfolio-lab && node scripts/validate-site.mjs --require-portfolio-lab",
+  "outputDirectory": "dist",
   "redirects": [
-    { "source": "/pilot-studio", "destination": "https://sankofa-za-capability-catalogue.regalsnail34.chatgpt.site/", "permanent": false },
-    { "source": "/pilot-studio.html", "destination": "https://sankofa-za-capability-catalogue.regalsnail34.chatgpt.site/", "permanent": false },
-    { "source": "/team.html", "destination": "/ntula-otto-thoso.html", "permanent": false },
-    { "source": "/team", "destination": "/ntula-otto-thoso.html", "permanent": false }
+    {
+      "source": "/team.html",
+      "destination": "/ntula-otto-thoso.html",
+      "permanent": false
+    },
+    {
+      "source": "/team",
+      "destination": "/ntula-otto-thoso.html",
+      "permanent": false
+    }
   ],
   "rewrites": [
-    { "source": "/", "destination": "/dist/index.html" },
-    { "source": "/(.*)", "destination": "/dist/$1" }
+    {
+      "source": "/pilot-studio",
+      "destination": "/pilot-studio.html"
+    }
   ]
 }

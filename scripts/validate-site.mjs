@@ -64,6 +64,29 @@ const skillsHtml = fs.readFileSync(path.join(dist, 'skills.html'), 'utf8');
 const skillCardCount = (skillsHtml.match(/data-skill-card/g) || []).length;
 if (skillCardCount < 10) errors.push(`skills.html: expected >=10 skill cards, found ${skillCardCount}`);
 
+const routes = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
+const pilotRoutes = ['/pilot-studio', '/pilot-studio.html'];
+const publicPilotRewrite = routes.rewrites?.find(({ source }) => source === '/pilot-studio');
+if (routes.outputDirectory !== 'dist' || publicPilotRewrite?.destination !== '/pilot-studio.html' ||
+    routes.redirects?.some(({ source }) => pilotRoutes.includes(source))) {
+  errors.push('vercel.json: both Pilot Studio URLs must serve the public portfolio');
+}
+
+const pilotPage = fs.readFileSync(path.join(dist, 'pilot-studio.html'), 'utf8');
+if (!/<section\b[^>]*\bid="pathways"/i.test(pilotPage) ||
+    /https:\/\/[^/"\s]+\.chatgpt\.site/i.test(pilotPage)) {
+  errors.push('pilot-studio.html: rebuild the public portfolio without the owner archive link');
+}
+
+const labPage = fs.readFileSync(path.join(dist, 'design-system.html'), 'utf8');
+if (!labPage.includes('id="portfolio-lab-fallback"')) {
+  errors.push('design-system.html: the project evidence must be readable without the lab script');
+}
+if (process.argv.includes('--require-portfolio-lab') &&
+    (!labPage.includes('id="portfolio-lab-mount"') || !labPage.includes('assets/js/portfolio-lab.js'))) {
+  errors.push('design-system.html: the production build must include the shared component lab');
+}
+
 const hosting = JSON.parse(fs.readFileSync(path.join(root, '.openai', 'hosting.json'), 'utf8'));
 if (!hosting.project_id) errors.push('.openai/hosting.json: missing project_id');
 if (hosting.static?.directory !== 'dist') errors.push('.openai/hosting.json: static directory must be dist');

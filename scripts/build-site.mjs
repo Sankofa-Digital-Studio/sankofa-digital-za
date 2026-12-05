@@ -10,6 +10,8 @@ const distDir = path.join(root, 'dist');
 const site = JSON.parse(fs.readFileSync(path.join(srcDir, 'data', 'site.json'), 'utf8'));
 const projects = JSON.parse(fs.readFileSync(path.join(srcDir, 'data', 'projects.json'), 'utf8'));
 const skillsData = JSON.parse(fs.readFileSync(path.join(srcDir, 'data', 'skills.json'), 'utf8'));
+const portfolioEvidence = JSON.parse(fs.readFileSync(path.join(srcDir, 'data', 'portfolio-evidence.json'), 'utf8'));
+const withPortfolioLab = process.argv.includes('--with-portfolio-lab');
 
 const projectsById = Object.fromEntries(projects.map((p) => [p.id, p]));
 
@@ -19,6 +21,24 @@ const esc = (str = '') =>
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+
+const portfolioLab = `
+  <section class="section section-stone" id="portfolio-lab" aria-labelledby="portfolio-lab-heading">
+    <div class="container">
+      <h2 id="portfolio-lab-heading">Project evidence by maturity</h2>
+      ${withPortfolioLab ? '<p>The filters use the Button from Sankofa Visual Template Library. Pilot Studio supplies the categories and case summaries.</p>' : ''}
+      <div id="portfolio-lab-fallback">
+        <ul class="portfolio-lab-cards">
+          ${portfolioEvidence.map(({ name, maturity, summary }) => `<li>
+            <p class="portfolio-lab-maturity">${esc(maturity)}</p>
+            <h3>${esc(name)}</h3>
+            <p>${esc(summary)}</p>
+          </li>`).join('')}
+        </ul>
+      </div>
+      ${withPortfolioLab ? '<div id="portfolio-lab-mount" hidden></div>' : ''}
+    </div>
+  </section>`;
 
 const renderHeader = (activeHref, isInner = true) => `
   <a class="skip-link" href="#main">Skip to content</a>
@@ -64,6 +84,8 @@ const renderFooter = () => `
         <div class="footer-links">
           <a href="work.html">Our Work (14 Projects)</a>
           <a href="skills.html">Skills Matrix</a>
+          <a href="pilot-studio.html">Pilot Studio</a>
+          <a href="design-system.html">Visual Template Library</a>
           <a href="services.html">Services</a>
           <a href="process.html">Delivery Process</a>
         </div>
@@ -139,7 +161,7 @@ const renderProjectVisual = (project) => {
             (n, i) => `
           <div class="visual-diagram-row">
             <span>0${i + 1} · ${esc(n)}</span>
-            <span class="visual-diagram-pill">${i === nodes.length - 1 ? esc(project.status) : 'Verified'}</span>
+            <span class="visual-diagram-pill">${i === nodes.length - 1 ? esc(project.status) : 'Design step'}</span>
           </div>`
           )
           .join('')}
@@ -159,10 +181,9 @@ const renderProjectCard = (project) => `
       <p class="project-tagline">${esc(project.tagline)}</p>
       <p class="project-plain">${esc(project.audiencePlain)}</p>
       <div class="project-actions">
-        <button class="arch-btn" type="button" data-open-arch="${esc(project.id)}">Architecture &amp; Telemetry</button>
-        ${
+        <button class="arch-btn" type="button" data-open-arch="${esc(project.id)}">Architecture &amp; Telemetry</button>${
           project.liveUrl
-            ? `<a class="live-link-btn" href="${esc(project.liveUrl)}" target="_blank" rel="noopener noreferrer">${esc(project.liveLabel || 'Live Site')} ↗</a>`
+            ? `\n        <a class="live-link-btn" href="${esc(project.liveUrl)}" target="_blank" rel="noopener noreferrer">${esc(project.liveLabel || 'Live Site')} ↗</a>`
             : ''
         }
       </div>
@@ -197,7 +218,7 @@ const renderSkillCard = (skill) => `
     </div>
   </article>`;
 
-const wrapPage = ({ title, description, activeHref, isHome = false, body, includeDialog = false }) => `<!doctype html>
+const wrapPage = ({ title, description, activeHref, isHome = false, body, includeDialog = false, includePortfolioLab = false }) => `<!doctype html>
 <html lang="en-ZA">
 <head>
   <meta charset="utf-8">
@@ -210,7 +231,7 @@ const wrapPage = ({ title, description, activeHref, isHome = false, body, includ
   <title>${esc(title)}</title>
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/styles.css">
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/main.js" defer></script>${includePortfolioLab ? '\n  <link rel="stylesheet" href="assets/css/portfolio-lab.css">\n  <script src="assets/js/portfolio-lab.js" defer></script>' : ''}
 </head>
 <body>
   ${renderHeader(activeHref, !isHome)}
@@ -235,7 +256,7 @@ const homeBody = `
           <img src="assets/icons/sankofa-bird.svg" alt="" width="20" height="20">
           <span>Sankofa Digital ZA · Built for Everyone</span>
         </div>
-        <h1>Go back. <em>Build wisely.</em> Move forward.</h1>
+        <h1>Complex problems. <em>Meaningful digital solutions.</em></h1>
         <div class="hero-proverb">
           “<em>${esc(site.brand.proverb)}</em>” — ${esc(site.brand.proverbTranslation)}
         </div>
@@ -244,11 +265,12 @@ const homeBody = `
         </p>
         <div class="button-row">
           <a class="button" href="#fit-finder">What Are You Building? <span aria-hidden="true">→</span></a>
-          <a class="button button-ghost" href="work.html">Explore All 14 Projects</a>
+          <a class="button button-ghost" href="work.html">Explore Our Work</a>\n          <a class="button button-ghost" href="pilot-studio.html">Visit Pilot Studio</a>
+          <a class="button button-ghost" href="design-system.html">Try the design-system demo</a>
         </div>
         <div class="hero-trust-strip">
           <div class="hero-trust-item"><strong>14 Builds</strong><span>Commerce, Ops, EdTech &amp; Civic</span></div>
-          <div class="hero-trust-item"><strong>100% Custom</strong><span>From 5-page sites to IoT</span></div>
+          <div class="hero-trust-item"><strong>Reusable design</strong><span>Explore our component library</span></div>
           <div class="hero-trust-item"><strong>Direct Leadership</strong><span>Work with Ntula Otto Thoso</span></div>
         </div>
       </div>
@@ -359,7 +381,7 @@ const homeBody = `
           <p data-fit-summary>Perfect for a coffee shop, restaurant, guesthouse, salon, or local service. Clear storytelling, mobile speed, maps, menu/pricing, and 1-tap WhatsApp contact.</p>
           <ul class="fit-deliverables" data-fit-deliverables>
             <li>Custom design rooted in your brand—no bloated templates</li>
-            <li>Mobile-first layout tested on real phones</li>
+            <li>Mobile-first layout</li>
             <li>WhatsApp &amp; email enquiry integration</li>
             <li>Google-friendly structure &amp; fast loading</li>
           </ul>
@@ -1002,14 +1024,54 @@ const pages = [
   {
     file: 'pilot-studio.html',
     title: 'Pilot Studio | Sankofa Digital ZA',
-    description: 'Explore the studio archive of skills, technology and proofs of concept. Owner access is required.',
+    description: 'Professional engineering portfolio, career pathways and public-safe project evidence.',
     activeHref: 'pilot-studio.html',
     body: `
-      <section class="section"><div class="container">
-        <h1>Pilot Studio</h1>
-        <p>Explore the competencies, technologies and proof of concept behind Sankofa projects. The archive requires owner access.</p>
-        <a class="button" href="https://sankofa-za-capability-catalogue.regalsnail34.chatgpt.site/">Open Pilot Studio</a>
+      <section class="page-hero"><div class="container">
+        <p class="eyebrow">Engineering portfolio · Ntula Otto Thoso</p>
+        <h1>Where business problems become <em>engineered solutions.</em></h1>
+        <p class="lede">Explore software engineering, business intelligence, systems analysis and technical education through documented project work.</p>
+        <div class="button-row"><a class="button" href="#pathways">Explore career pathways</a><a class="button button-ghost" href="https://www.linkedin.com/in/ntula-thoso-142232137">LinkedIn profile</a></div>
+      </div></section>
+      <section class="section section-light" id="pathways"><div class="container">
+        <h2>Professional pathways</h2>
+        <div class="portfolio-pathways">
+          <article><h3>Software engineering &amp; architecture</h3><p>Angular, React, TypeScript, APIs and domain boundaries.</p><a href="#operations">Enterprise operations dossier</a></article>
+          <article><h3>Data &amp; business intelligence</h3><p>Python, SQL, financial modelling and analytical validation.</p><a href="#costing">Commercial intelligence dossier</a></article>
+          <article><h3>Business analysis &amp; transformation</h3><p>Requirements, process mapping, approvals and evidence.</p><a href="#operations">Operational workflow dossier</a></article>
+          <article><h3>Technical education &amp; ICT</h3><p>Diagnostic assessment, remediation and offline learning.</p><a href="#learning">Learning architecture dossier</a></article>
+        </div>
+      </div></section>
+      <section class="section section-stone"><div class="container">
+        <h2>Engineering dossiers</h2><p>Project documentation summarises the architecture and current scope.</p>
+        <div class="portfolio-pathways">
+          <article id="operations"><p class="eyebrow">Internal platform</p><h3>Senatla Ops</h3><p>Angular and Ionic workspaces → domain validation → persistence gateways → PostgreSQL authorisation and audit evidence.</p><a href="https://senatla-ops.vercel.app/landing">Public overview</a></article>
+          <article id="costing"><p class="eyebrow">Repository documentation</p><h3>Commercial costing engine</h3><p>Structured parameters → Python workbook generation → dynamic financial formulas → formula audit. Client financial data excluded.</p></article>
+          <article id="learning"><p class="eyebrow">Local formative practice</p><h3>ComputeLab</h3><p>Diagnostic → rubric scoring → targeted recovery → practical proof → reassessment. Shared cohort persistence remains a pilot requirement.</p></article>
+          <article><p class="eyebrow">Prototype</p><h3>Water PWA</h3><p>Telemetry → map-based triage → repair evidence. Municipal production acceptance is not verified.</p></article>
+        </div>
+        <div class="button-row"><a class="button" href="work.html">Explore company projects</a><a class="button button-ghost" href="ntula-otto-thoso.html">Founder profile</a><a class="button button-ghost" href="design-system.html#portfolio-lab">Explore the design-system demo</a></div>
       </div></section>`
+  },
+  {
+    file: 'design-system.html',
+    title: 'Visual Template Library | Sankofa Digital ZA',
+    description: 'Explore reusable React components and the engineering principles behind the Sankofa design system.',
+    activeHref: 'design-system.html',
+    includePortfolioLab: withPortfolioLab,
+    body: `
+      <section class="page-hero"><div class="container">
+        <p class="eyebrow">The Engineering Paradox · Design systems</p>
+        <h1>Centralise knowledge. <em>Distribute improvement.</em></h1>
+        <p class="lede">React leaves many architectural conventions to the engineer. Our design system is an exercise in establishing those conventions deliberately.</p>
+        <div class="button-row"><a class="button" href="https://sankofa-visual-template-library.vercel.app">Explore the interactive component library</a><a class="button button-ghost" href="pilot-studio.html">Explore professional evidence</a></div>
+      </div></section>
+      <section class="section section-light"><div class="container"><h2>Engineering principles</h2><div class="portfolio-pathways">
+        <article><h3>Responsive by design</h3><p>Layouts should adapt to available space, not compress content into unreadable cards.</p></article>
+        <article><h3>Reusable knowledge</h3><p>Shared component contracts make improvements available to consuming applications.</p></article>
+        <article><h3>Project maturity</h3><p>Each case records whether the work is an internal platform, a pilot or a prototype.</p></article>
+      </div></div></section>
+      ${portfolioLab}`
   },
   {
     file: 'skills.html',
@@ -1079,7 +1141,10 @@ const pages = [
 
 for (const page of pages) {
   const html = wrapPage(page);
-  fs.writeFileSync(path.join(distDir, page.file), page.file === 'pilot-studio.html' ? html.replace(/[ \t]+$/gm, '') : html, 'utf8');
+  const output = ['pilot-studio.html', 'design-system.html'].includes(page.file)
+    ? html.replace(/[ \t]+$/gm, '')
+    : html;
+  fs.writeFileSync(path.join(distDir, page.file), output, 'utf8');
 }
 fs.writeFileSync(path.join(distDir, 'team.html'), teamRedirectHtml, 'utf8');
 
@@ -1087,6 +1152,8 @@ fs.writeFileSync(path.join(distDir, 'team.html'), teamRedirectHtml, 'utf8');
 const sitemapUrls = [
   '',
   'work.html',
+  'pilot-studio.html',
+  'design-system.html',
   'skills.html',
   'services.html',
   'about.html',
