@@ -25,14 +25,15 @@ const esc = (str = '') =>
 const portfolioLab = `
   <section class="section section-stone" id="portfolio-lab" aria-labelledby="portfolio-lab-heading">
     <div class="container">
-      <h2 id="portfolio-lab-heading">Project evidence by maturity</h2>
-      ${withPortfolioLab ? '<p>The filters use the Button from Sankofa Visual Template Library. Pilot Studio supplies the categories and case summaries.</p>' : ''}
+      <h2 id="portfolio-lab-heading">Project evidence &amp; live template components</h2>
+      ${withPortfolioLab ? '<p>Customized for Sankofa Digital ZA using 5 shared components from <a class="gold-link" href="https://sankofa-visual-template-library.vercel.app" target="_blank" rel="noopener noreferrer">Sankofa Visual Template Library ↗</a> (Button, FilterToolbar, StatusBadge, WorkflowSystemMap, and DirectContactPanel).</p>' : '<p>Explore project maturity evidence and <a class="gold-link" href="https://sankofa-visual-template-library.vercel.app" target="_blank" rel="noopener noreferrer">open the Sankofa Visual Template Library PWA ↗</a>.</p>'}
       <div id="portfolio-lab-fallback">
         <ul class="portfolio-lab-cards">
-          ${portfolioEvidence.map(({ name, maturity, summary }) => `<li>
+          ${portfolioEvidence.map(({ name, maturity, summary, templateId, templateLabel }) => `<li>
             <p class="portfolio-lab-maturity">${esc(maturity)}</p>
             <h3>${esc(name)}</h3>
             <p>${esc(summary)}</p>
+            ${templateId ? `<p style="margin-top:0.65rem;"><a href="https://sankofa-visual-template-library.vercel.app/?component=${encodeURIComponent(templateId)}" target="_blank" rel="noopener noreferrer">View ${esc(templateLabel)} ↗</a></p>` : ''}
           </li>`).join('')}
         </ul>
       </div>
@@ -86,6 +87,7 @@ const renderFooter = () => `
           <a href="skills.html">Skills Matrix</a>
           <a href="pilot-studio.html">Pilot Studio</a>
           <a href="design-system.html">Visual Template Library</a>
+          <a href="https://sankofa-visual-template-library.vercel.app" target="_blank" rel="noopener noreferrer">Template Library PWA ↗</a>
           <a href="services.html">Services</a>
           <a href="process.html">Delivery Process</a>
         </div>
@@ -270,7 +272,7 @@ const homeBody = `
         </div>
         <div class="hero-trust-strip">
           <div class="hero-trust-item"><strong>14 Builds</strong><span>Commerce, Ops, EdTech &amp; Civic</span></div>
-          <div class="hero-trust-item"><strong>Reusable design</strong><span>Explore our component library</span></div>
+          <div class="hero-trust-item"><strong>62+ Components</strong><span><a class="gold-link" href="https://sankofa-visual-template-library.vercel.app" target="_blank" rel="noopener noreferrer">Template Library PWA ↗</a></span></div>
           <div class="hero-trust-item"><strong>Direct Leadership</strong><span>Work with Ntula Otto Thoso</span></div>
         </div>
       </div>

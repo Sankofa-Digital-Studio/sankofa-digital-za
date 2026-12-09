@@ -2,16 +2,55 @@
   {
     "name": "Senatla Ops",
     "maturity": "Internal platform",
-    "summary": "Field operations and review workflows documented in the public overview."
+    "tone": "info",
+    "summary": "Field operations and review workflows documented in the public overview.",
+    "workHref": "work.html#senatla-ops",
+    "templateId": "workspace-action-strip",
+    "templateLabel": "WorkspaceActionStrip"
   },
   {
     "name": "ComputeLab",
     "maturity": "Pilot",
-    "summary": "Browser-local formative practice and targeted recovery. Shared cohort persistence remains a pilot requirement."
+    "tone": "warning",
+    "summary": "Browser-local formative practice and targeted recovery. Shared cohort persistence remains a pilot requirement.",
+    "workHref": "work.html#computer-mastery",
+    "templateId": "diagnostic-assessment-card",
+    "templateLabel": "DiagnosticAssessmentCard"
   },
   {
     "name": "Water PWA",
     "maturity": "Prototype",
-    "summary": "A telemetry and repair-evidence demonstration. Municipal production acceptance remains unverified."
+    "tone": "neutral",
+    "summary": "A telemetry and repair-evidence demonstration. Municipal production acceptance remains unverified.",
+    "workHref": "work.html#sankofa-water",
+    "templateId": "workflow-cards",
+    "templateLabel": "WorkflowCards"
+  },
+  {
+    "name": "Sankofa Visual Template Library",
+    "maturity": "Design system PWA",
+    "tone": "success",
+    "summary": "Reusable React 19 & Tailwind UI primitives with offline caching and WCAG-tested mobile previews.",
+    "workHref": "work.html#template-library",
+    "templateId": "responsive-navigation",
+    "templateLabel": "ResponsiveNavigation"
+  },
+  {
+    "name": "Golden Grace Legacy",
+    "maturity": "Live storefront",
+    "tone": "success",
+    "summary": "Warm artisanal commerce storefront pairing recipe hubs, founder story, and accessible product drawers.",
+    "workHref": "work.html#golden-grace",
+    "templateId": "commerce-route-hero",
+    "templateLabel": "CommerceRouteHero"
+  },
+  {
+    "name": "Phekong Commerce Platform",
+    "maturity": "Live storefront",
+    "tone": "success",
+    "summary": "Mobile-first product catalogue with multi-rail checkout feedback and verified delivery controls.",
+    "workHref": "work.html#phekong",
+    "templateId": "product-catalogue",
+    "templateLabel": "ProductCatalogue"
   }
 ]

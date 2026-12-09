@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const revision = '8a2dfe612ec2c28135d3231f0d4725147ffc76cf';
+const revision = '044cd70f5486d5688048dc5c6e95ce1f8924d9fb';
 const remote = 'https://github.com/Sankofa-Digital-Studio/sankofa-visual-template-library.git';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const workspace = await mkdtemp(path.join(tmpdir(), 'sankofa-portfolio-lab-'));

@@ -82,9 +82,20 @@ const labPage = fs.readFileSync(path.join(dist, 'design-system.html'), 'utf8');
 if (!labPage.includes('id="portfolio-lab-fallback"')) {
   errors.push('design-system.html: the project evidence must be readable without the lab script');
 }
-if (process.argv.includes('--require-portfolio-lab') &&
-    (!labPage.includes('id="portfolio-lab-mount"') || !labPage.includes('assets/js/portfolio-lab.js'))) {
-  errors.push('design-system.html: the production build must include the shared component lab');
+if (!labPage.includes('https://sankofa-visual-template-library.vercel.app')) {
+  errors.push('design-system.html: must include a direct link to the Sankofa Visual Template Library');
+}
+if (process.argv.includes('--require-portfolio-lab')) {
+  if (!labPage.includes('id="portfolio-lab-mount"') || !labPage.includes('assets/js/portfolio-lab.js')) {
+    errors.push('design-system.html: the production build must include the shared component lab');
+  }
+  const bundlePath = path.join(dist, 'assets', 'js', 'portfolio-lab.js');
+  const bundle = fs.existsSync(bundlePath) ? fs.readFileSync(bundlePath, 'utf8') : '';
+  for (const marker of ['filter-toolbar', 'status-badge', 'workflow-system-map', 'direct-contact-panel']) {
+    if (!bundle.includes(marker)) {
+      errors.push(`assets/js/portfolio-lab.js: expected reusable component integration for ${marker}`);
+    }
+  }
 }
 
 const hosting = JSON.parse(fs.readFileSync(path.join(root, '.openai', 'hosting.json'), 'utf8'));

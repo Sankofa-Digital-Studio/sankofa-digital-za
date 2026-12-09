@@ -1139,3 +1139,125 @@ dialog.arch-dialog::backdrop {
   color: #24543d;
   font-weight: 700;
 }
+
+/* Integrated @sankofa/ui Showcase Shell */
+.portfolio-lab-shell {
+  margin-top: 1.5rem;
+  padding: clamp(1.1rem, 3vw, 2rem);
+  border-radius: 20px;
+  background: #080b12;
+  border: 1px solid rgba(216, 178, 99, 0.28);
+  color: #f1f5f9;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+.portfolio-lab-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.portfolio-lab-kicker {
+  margin: 0 0 0.25rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #fbbf24;
+}
+.portfolio-lab-subtitle {
+  margin: 0;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  color: #ffffff;
+}
+.portfolio-lab-chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+  gap: 0.65rem;
+  margin: 1.1rem 0 1.4rem;
+}
+.portfolio-lab-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #e2e8f0;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.portfolio-lab-chip:hover {
+  border-color: #fbbf24;
+  transform: translateY(-1px);
+}
+.portfolio-lab-chip strong {
+  font-size: 0.85rem;
+  color: #fbbf24;
+}
+.portfolio-lab-chip span {
+  font-size: 0.74rem;
+  color: #cbd5e1;
+}
+.portfolio-lab-stack {
+  display: grid;
+  gap: 1.5rem;
+}
+.portfolio-lab-dark-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.portfolio-lab-evidence-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.2rem;
+  border-radius: 16px;
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  color: #e2e8f0;
+}
+.portfolio-lab-evidence-card h4 {
+  margin: 0;
+  font-size: 1.08rem;
+  color: #ffffff;
+}
+.portfolio-lab-evidence-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+.portfolio-lab-card-links {
+  margin-top: auto;
+  padding-top: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.portfolio-lab-card-links a {
+  color: #fbbf24;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.portfolio-lab-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-radius: 14px;
+  border: 1px dashed #334155;
+  background: #0f172a;
+}
