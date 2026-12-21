@@ -364,3 +364,8 @@ FodyWeavers.xsd
 .vercel
 /dist/assets/css/portfolio-lab.css
 /dist/assets/js/portfolio-lab.js
+
+# Local environment configuration (never commit secrets)
+.env
+.env.*
+!.env.example
