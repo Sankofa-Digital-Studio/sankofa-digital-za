@@ -1,15 +1,17 @@
 <!doctype html>
-<html lang="en-ZA">
+<html lang="en-ZA" data-theme="executive">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Six clear steps from friendly discovery to verified launch and handover.">
-  <meta name="theme-color" content="#080909">
+  <meta name="theme-color" content="#0B1412">
+  <meta name="color-scheme" content="dark light">
   <meta property="og:title" content="Delivery Process | Sankofa Digital ZA">
   <meta property="og:description" content="Six clear steps from friendly discovery to verified launch and handover.">
   <meta property="og:type" content="website">
   <title>Delivery Process | Sankofa Digital ZA</title>
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <script>(function(){try{var v={executive:['#0B1412','dark light'],daylight:['#FAFAFA','light'],spatial:['#08090A','dark']},q=new URLSearchParams(location.search).get('theme'),s=localStorage.getItem('sankofa-ui-theme'),t=(q&&v[q])?q:((s&&v[s])?s:'executive');document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]'),c=document.querySelector('meta[name="color-scheme"]');if(m)m.content=v[t][0];if(c)c.content=v[t][1];}catch(e){document.documentElement.dataset.theme='executive';}})();</script>
   <link rel="stylesheet" href="assets/css/styles.css">
   <script src="assets/js/main.js" defer></script>
 </head>
@@ -110,6 +112,12 @@
     </div>
     <div class="container footer-bottom">
       <span>© <span data-year>2026</span> Sankofa Digital ZA. All rights reserved.</span>
+      <div class="theme-switcher" role="group" aria-label="Interface theme" data-theme-switcher>
+  <span class="theme-switcher-label">Theme</span>
+  <button type="button" class="theme-option" data-theme-option="executive" aria-pressed="true">Executive</button>
+  <button type="button" class="theme-option" data-theme-option="daylight" aria-pressed="false">Daylight</button>
+  <button type="button" class="theme-option" data-theme-option="spatial" aria-pressed="false">Spatial</button>
+</div>
       <span>Go back. Build wisely. Move forward.</span>
     </div>
   </footer>

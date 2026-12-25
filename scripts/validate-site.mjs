@@ -28,6 +28,9 @@ for (const name of htmlFiles) {
   if (!/<title>[^<]+<\/title>/i.test(source)) errors.push(`${name}: missing title`);
   if (!/<main(?:\s|>)/i.test(source)) errors.push(`${name}: missing main landmark`);
   if (name !== '404.html' && !/class="skip-link"/i.test(source)) errors.push(`${name}: missing skip link`);
+  const isRedirectStub = /http-equiv="refresh"/i.test(source);
+  if (name !== '404.html' && !isRedirectStub && !/data-theme-switcher/i.test(source)) errors.push(`${name}: missing live theme switcher`);
+  if (!isRedirectStub && !/sankofa-ui-theme/.test(source)) errors.push(`${name}: missing anti-FOUC theme bootstrap script`);
 
   const ids = [...source.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
   const duplicateIds = ids.filter((id, index) => ids.indexOf(id) !== index);
@@ -95,6 +98,49 @@ if (process.argv.includes('--require-portfolio-lab')) {
     if (!bundle.includes(marker)) {
       errors.push(`assets/js/portfolio-lab.js: expected reusable component integration for ${marker}`);
     }
+  }
+}
+
+const cssPath = path.join(dist, 'assets', 'css', 'styles.css');
+const cssText = fs.existsSync(cssPath) ? fs.readFileSync(cssPath, 'utf8') : '';
+for (const theme of ['executive', 'daylight', 'spatial']) {
+  if (!cssText.includes(`[data-theme="${theme}"]`)) {
+    errors.push(`assets/css/styles.css: missing theme block [data-theme="${theme}"]`);
+  }
+}
+
+const srgbLuminance = (hex) => {
+  const clean = hex.replace('#', '');
+  const [r, g, b] = [0, 2, 4].map((i) => {
+    const c = parseInt(clean.slice(i, i + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrastRatio = (a, b) => {
+  const [l1, l2] = [srgbLuminance(a), srgbLuminance(b)].sort((x, y) => y - x);
+  return (l1 + 0.05) / (l2 + 0.05);
+};
+const contrastChecks = [
+  ['executive ink/hero', '#F8FAF9', '#0B1412'],
+  ['executive muted/hero', '#A6B8B2', '#0B1412'],
+  ['executive btn', '#0B1412', '#D6A647'],
+  ['executive paper', '#0B1412', '#FFFFFF'],
+  ['executive paper muted', '#4A5954', '#FFFFFF'],
+  ['executive light accent', '#0D6E52', '#FFFFFF'],
+  ['daylight ink/canvas', '#09090B', '#FAFAFA'],
+  ['daylight muted/canvas', '#52525B', '#FAFAFA'],
+  ['daylight btn', '#FFFFFF', '#09090B'],
+  ['daylight accent', '#0F6B4E', '#FFFFFF'],
+  ['spatial ink/canvas', '#F4F5F6', '#08090A'],
+  ['spatial muted/canvas', '#9CA3AF', '#08090A'],
+  ['spatial btn', '#08090A', '#F4F5F6'],
+  ['spatial accent', '#34D399', '#08090A'],
+];
+for (const [label, fg, bg] of contrastChecks) {
+  const ratio = contrastRatio(fg, bg);
+  if (ratio < 4.5) {
+    errors.push(`theme contrast: ${label} (${fg} on ${bg}) is ${ratio.toFixed(2)}:1 (< 4.5:1)`);
   }
 }
 

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   Button,
@@ -13,6 +13,7 @@ import evidence from './data/portfolio-evidence.json';
 const TEMPLATE_LIBRARY_URL = 'https://sankofa-visual-template-library.vercel.app';
 const all = 'All projects';
 const maturityFilters = [...new Set(evidence.map(({ maturity }) => maturity))];
+const MATURITY_PILLS = [all, ...maturityFilters];
 
 const APPLIED_COMPONENTS = [
   { id: 'button', name: 'Button', role: 'Maturity toggles & library CTAs' },
@@ -79,13 +80,24 @@ function componentHref(id) {
 function PortfolioLab({ showLab }) {
   const [search, setSearch] = useState('');
   const [selectedMaturity, setSelectedMaturity] = useState('');
+  const deferredSearch = useDeferredValue(search);
 
   useEffect(showLab, [showLab]);
 
   const activePill = selectedMaturity || all;
 
+  const handleFilterChange = useCallback(({ search: nextSearch, selectedFilter }) => {
+    setSearch(nextSearch);
+    setSelectedMaturity(selectedFilter);
+  }, []);
+
+  const handleReset = useCallback(() => {
+    setSearch('');
+    setSelectedMaturity('');
+  }, []);
+
   const shown = useMemo(() => {
-    const query = search.trim().toLowerCase();
+    const query = deferredSearch.trim().toLowerCase();
     return evidence.filter((item) => {
       const matchesMaturity = !selectedMaturity || item.maturity === selectedMaturity;
       const matchesQuery =
@@ -95,7 +107,7 @@ function PortfolioLab({ showLab }) {
           .some((field) => field.toLowerCase().includes(query));
       return matchesMaturity && matchesQuery;
     });
-  }, [search, selectedMaturity]);
+  }, [deferredSearch, selectedMaturity]);
 
   return (
     <div className="portfolio-lab-shell">
@@ -140,13 +152,10 @@ function PortfolioLab({ showLab }) {
           search={search}
           selectedFilter={selectedMaturity}
           resultCount={shown.length}
-          onFilterChange={({ search: nextSearch, selectedFilter }) => {
-            setSearch(nextSearch);
-            setSelectedMaturity(selectedFilter);
-          }}
+          onFilterChange={handleFilterChange}
         >
           <div className="portfolio-lab-filters" role="group" aria-label="Quick maturity filter">
-            {[all, ...maturityFilters].map((label) => {
+            {MATURITY_PILLS.map((label) => {
               const target = label === all ? '' : label;
               return (
                 <Button
@@ -175,12 +184,12 @@ function PortfolioLab({ showLab }) {
                 <h4>{name}</h4>
                 <p>{summary}</p>
                 <div className="portfolio-lab-card-links">
-                  {workHref && <a href={workHref}>Case details →</a>}
-                  {templateId && (
+                  {workHref ? <a href={workHref}>Case details →</a> : null}
+                  {templateId ? (
                     <a href={componentHref(templateId)} target="_blank" rel="noopener noreferrer">
                       Inspect {templateLabel} ↗
                     </a>
-                  )}
+                  ) : null}
                 </div>
               </li>
             ))}
@@ -191,10 +200,7 @@ function PortfolioLab({ showLab }) {
             <Button
               variant="secondary"
               size="sm"
-              onClick={() => {
-                setSearch('');
-                setSelectedMaturity('');
-              }}
+              onClick={handleReset}
             >
               Reset project filters
             </Button>

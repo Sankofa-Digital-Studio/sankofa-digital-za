@@ -12,13 +12,47 @@ document.querySelectorAll('[data-year]').forEach((el) => {
   el.textContent = new Date().getFullYear();
 });
 
+// 1b. Visitor-Controlled 3-Theme System (Zero Cookies, Local Persistence)
+const VALID_THEMES = new Set(['executive', 'daylight', 'spatial']);
+const THEME_META = {
+  executive: { themeColor: '#0B1412', colorScheme: 'dark light' },
+  daylight: { themeColor: '#FAFAFA', colorScheme: 'light' },
+  spatial: { themeColor: '#08090A', colorScheme: 'dark' },
+};
+const themeButtons = document.querySelectorAll('[data-theme-option]');
+const applyTheme = (rawTheme, persist = true) => {
+  const theme = VALID_THEMES.has(rawTheme) ? rawTheme : 'executive';
+  document.documentElement.dataset.theme = theme;
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute('content', THEME_META[theme].themeColor);
+  const metaColorScheme = document.querySelector('meta[name="color-scheme"]');
+  if (metaColorScheme) metaColorScheme.setAttribute('content', THEME_META[theme].colorScheme);
+  themeButtons.forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.getAttribute('data-theme-option') === theme));
+  });
+  if (persist) {
+    try {
+      localStorage.setItem('sankofa-ui-theme', theme);
+    } catch { /* ignore storage errors */ }
+  }
+};
+applyTheme(document.documentElement.dataset.theme || 'executive', false);
+themeButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    applyTheme(btn.getAttribute('data-theme-option'), true);
+  });
+});
+
 // 2. Scroll Progress & Header State
+const supportsScrollTimeline = Boolean(window.CSS?.supports?.('animation-timeline', 'scroll()'));
 const onScroll = () => {
   const scrollTop = window.scrollY || document.documentElement.scrollTop;
   const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-  const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
 
-  if (progressBar) progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+  if (progressBar && !supportsScrollTimeline) {
+    progressBar.style.transform = `scaleX(${ratio})`;
+  }
   if (header) header.classList.toggle('scrolled', scrollTop > 20);
   if (backToTopBtn) backToTopBtn.classList.toggle('visible', scrollTop > 480);
 };
@@ -26,15 +60,23 @@ window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
 backToTopBtn?.addEventListener('click', () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
 });
 
 // 3. Accessible Mobile Navigation
+const mainEl = document.querySelector('main');
+const footerEl = document.querySelector('footer');
+const setBackgroundInert = (isInert) => {
+  if (mainEl) mainEl.inert = isInert;
+  if (footerEl) footerEl.inert = isInert;
+};
 const closeMenu = (returnFocus = false) => {
   if (!nav || !menuToggle) return;
   nav.classList.remove('open');
   menuToggle.setAttribute('aria-expanded', 'false');
   document.body.classList.remove('menu-open');
+  setBackgroundInert(false);
   if (returnFocus) menuToggle.focus();
 };
 
@@ -46,6 +88,7 @@ menuToggle?.addEventListener('click', () => {
     nav?.classList.add('open');
     menuToggle.setAttribute('aria-expanded', 'true');
     document.body.classList.add('menu-open');
+    setBackgroundInert(true);
     nav?.querySelector('a')?.focus();
   }
 });
@@ -59,6 +102,16 @@ document.addEventListener('keydown', (event) => {
     closeMenu(true);
   }
 });
+
+const replaceListItems = (container, items = []) => {
+  if (!container) return;
+  const nodes = items.map((text) => {
+    const li = document.createElement('li');
+    li.textContent = text;
+    return li;
+  });
+  container.replaceChildren(...nodes);
+};
 
 // 4. Hero Studio Lens Switcher
 const LENS_SCENARIOS = {
@@ -111,7 +164,7 @@ if (lensButtons.length && lensTitle && lensDesc && lensOutcomes && lensHoodText)
       lensButtons.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
       lensTitle.textContent = data.title;
       lensDesc.textContent = data.desc;
-      lensOutcomes.innerHTML = data.outcomes.map((item) => `<li>${item}</li>`).join('');
+      replaceListItems(lensOutcomes, data.outcomes);
       lensHoodText.textContent = data.hood;
     });
   });
@@ -204,7 +257,7 @@ if (fitButtons.length && fitTitle) {
       fitTitle.textContent = data.title;
       if (fitSummary) fitSummary.textContent = data.summary;
       if (fitDeliverables) {
-        fitDeliverables.innerHTML = data.deliverables.map((d) => `<li>${d}</li>`).join('');
+        replaceListItems(fitDeliverables, data.deliverables);
       }
       if (fitProofLink) {
         fitProofLink.textContent = `${data.proofLabel} →`;
@@ -264,20 +317,25 @@ const openProjectDialog = (projectId) => {
 
   const flowEl = archDialog.querySelector('[data-dialog-flow]');
   if (flowEl) {
-    flowEl.innerHTML = (project.archFlow || [])
-      .map((node, idx) => `<div class="arch-node"><small style="display:block;opacity:.7;font-size:.68rem;">0${idx + 1}</small>${node}</div>`)
-      .join('');
+    const flowNodes = (project.archFlow || []).map((node, idx) => {
+      const box = document.createElement('div');
+      box.className = 'arch-node';
+      const step = document.createElement('small');
+      step.style.display = 'block';
+      step.style.opacity = '.7';
+      step.style.fontSize = '.68rem';
+      step.textContent = `0${idx + 1}`;
+      box.append(step, document.createTextNode(node));
+      return box;
+    });
+    flowEl.replaceChildren(...flowNodes);
   }
 
   const wentEl = archDialog.querySelector('[data-dialog-went]');
-  if (wentEl) {
-    wentEl.innerHTML = (project.whatWentIntoIt || []).map((item) => `<li>${item}</li>`).join('');
-  }
+  replaceListItems(wentEl, project.whatWentIntoIt);
 
   const techEl = archDialog.querySelector('[data-dialog-tech]');
-  if (techEl) {
-    techEl.innerHTML = (project.telemetryAndArch || []).map((item) => `<li>${item}</li>`).join('');
-  }
+  replaceListItems(techEl, project.telemetryAndArch);
 
   const liveBtn = archDialog.querySelector('[data-dialog-live]');
   if (liveBtn) {
@@ -298,9 +356,27 @@ document.querySelectorAll('[data-open-arch]').forEach((btn) => {
 });
 
 archDialog?.querySelector('[data-dialog-close]')?.addEventListener('click', () => archDialog.close());
-archDialog?.addEventListener('click', (event) => {
-  if (event.target === archDialog) archDialog.close();
-});
+if (archDialog && !('closedBy' in HTMLDialogElement.prototype)) {
+  const isOutsideDialog = (event, dialog) => {
+    const rect = dialog.getBoundingClientRect();
+    return (
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom
+    );
+  };
+  let pressedOutside = false;
+  archDialog.addEventListener('pointerdown', (event) => {
+    pressedOutside = isOutsideDialog(event, archDialog);
+  });
+  archDialog.addEventListener('pointerup', (event) => {
+    if (pressedOutside && isOutsideDialog(event, archDialog)) {
+      archDialog.close();
+    }
+    pressedOutside = false;
+  });
+}
 
 // 7. Skills Matrix Filtering & Cross-Highlighting
 const skillFilterBtns = document.querySelectorAll('[data-skill-filter]');

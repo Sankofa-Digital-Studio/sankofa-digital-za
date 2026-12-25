@@ -22,11 +22,25 @@ const esc = (str = '') =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
+const themeSwitcherMarkup = (compact = false) => `<div class="theme-switcher${compact ? ' theme-switcher-compact' : ''}" role="group" aria-label="Interface theme" data-theme-switcher>
+  <span class="theme-switcher-label">Theme</span>
+  <button type="button" class="theme-option" data-theme-option="executive" aria-pressed="true">Executive</button>
+  <button type="button" class="theme-option" data-theme-option="daylight" aria-pressed="false">Daylight</button>
+  <button type="button" class="theme-option" data-theme-option="spatial" aria-pressed="false">Spatial</button>
+</div>`;
+
+const THEME_BOOTSTRAP_SCRIPT = `<script>(function(){try{var v={executive:['#0B1412','dark light'],daylight:['#FAFAFA','light'],spatial:['#08090A','dark']},q=new URLSearchParams(location.search).get('theme'),s=localStorage.getItem('sankofa-ui-theme'),t=(q&&v[q])?q:((s&&v[s])?s:'executive');document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]'),c=document.querySelector('meta[name="color-scheme"]');if(m)m.content=v[t][0];if(c)c.content=v[t][1];}catch(e){document.documentElement.dataset.theme='executive';}})();</script>`;
+
 const portfolioLab = `
   <section class="section section-stone" id="portfolio-lab" aria-labelledby="portfolio-lab-heading">
     <div class="container">
-      <h2 id="portfolio-lab-heading">Project evidence &amp; live template components</h2>
-      ${withPortfolioLab ? '<p>Customized for Sankofa Digital ZA using 5 shared components from <a class="gold-link" href="https://sankofa-visual-template-library.vercel.app" target="_blank" rel="noopener noreferrer">Sankofa Visual Template Library ↗</a> (Button, FilterToolbar, StatusBadge, WorkflowSystemMap, and DirectContactPanel).</p>' : '<p>Explore project maturity evidence and <a class="gold-link" href="https://sankofa-visual-template-library.vercel.app" target="_blank" rel="noopener noreferrer">open the Sankofa Visual Template Library PWA ↗</a>.</p>'}
+      <div class="portfolio-lab-top-row">
+        <div>
+          <h2 id="portfolio-lab-heading">Project evidence &amp; live template components</h2>
+          ${withPortfolioLab ? '<p>Customized for Sankofa Digital ZA using 5 shared components from <a class="gold-link" href="https://sankofa-visual-template-library.vercel.app" target="_blank" rel="noopener noreferrer">Sankofa Visual Template Library ↗</a> (Button, FilterToolbar, StatusBadge, WorkflowSystemMap, and DirectContactPanel).</p>' : '<p>Explore project maturity evidence and <a class="gold-link" href="https://sankofa-visual-template-library.vercel.app" target="_blank" rel="noopener noreferrer">open the Sankofa Visual Template Library PWA ↗</a>.</p>'}
+        </div>
+        ${themeSwitcherMarkup(true)}
+      </div>
       <div id="portfolio-lab-fallback">
         <ul class="portfolio-lab-cards">
           ${portfolioEvidence.map(({ name, maturity, summary, templateId, templateLabel }) => `<li>
@@ -113,12 +127,13 @@ const renderFooter = () => `
     </div>
     <div class="container footer-bottom">
       <span>© <span data-year>2026</span> ${esc(site.brand.name)}. All rights reserved.</span>
+      ${themeSwitcherMarkup(false)}
       <span>Go back. Build wisely. Move forward.</span>
     </div>
   </footer>`;
 
 const renderArchDialog = () => `
-  <dialog id="archDialog" class="arch-dialog" aria-labelledby="archDialogTitle">
+  <dialog id="archDialog" class="arch-dialog" closedby="any" aria-labelledby="archDialogTitle">
     <div class="dialog-head">
       <div>
         <p class="eyebrow" data-dialog-status style="margin-bottom:0.35rem;"></p>
@@ -127,7 +142,7 @@ const renderArchDialog = () => `
       <button class="dialog-close" type="button" data-dialog-close aria-label="Close project details">✕</button>
     </div>
     <div class="dialog-body">
-      <p data-dialog-plain style="font-size:1.02rem;color:#f3ede0;"></p>
+      <p class="dialog-plain" data-dialog-plain></p>
       <div>
         <p class="eyebrow" style="margin-bottom:0.55rem;">High-Level System Flow</p>
         <div class="arch-flow-strip" data-dialog-flow></div>
@@ -221,17 +236,19 @@ const renderSkillCard = (skill) => `
   </article>`;
 
 const wrapPage = ({ title, description, activeHref, isHome = false, body, includeDialog = false, includePortfolioLab = false }) => `<!doctype html>
-<html lang="en-ZA">
+<html lang="en-ZA" data-theme="executive">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${esc(description)}">
-  <meta name="theme-color" content="#080909">
+  <meta name="theme-color" content="#0B1412">
+  <meta name="color-scheme" content="dark light">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:type" content="website">
   <title>${esc(title)}</title>
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  ${THEME_BOOTSTRAP_SCRIPT}
   <link rel="stylesheet" href="assets/css/styles.css">
   <script src="assets/js/main.js" defer></script>${includePortfolioLab ? '\n  <link rel="stylesheet" href="assets/css/portfolio-lab.css">\n  <script src="assets/js/portfolio-lab.js" defer></script>' : ''}
 </head>
