@@ -5,7 +5,9 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const revision = '044cd70f5486d5688048dc5c6e95ce1f8924d9fb';
+// Visual Template Library v1.1.0 (annotated tag, 2026-12-20).
+const revision = '3e446b5f3e4b08c9a70670ba64e29308bd73ef28';
+const packageVersion = '0.2.0';
 const remote = 'https://github.com/Sankofa-Digital-Studio/sankofa-visual-template-library.git';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const workspace = await mkdtemp(path.join(tmpdir(), 'sankofa-portfolio-lab-'));
@@ -35,14 +37,18 @@ try {
   npm(['pack', '--ignore-scripts', '--workspace', '@sankofa/ui']);
 
   const packages = (await readdir(library)).filter((name) => name.endsWith('.tgz'));
-  assert.deepEqual(packages, ['sankofa-ui-0.1.0.tgz']);
+  assert.deepEqual(packages, [`sankofa-ui-${packageVersion}.tgz`]);
+  const archive = path.join(library, packages[0]);
+  const contents = execFileSync('tar', ['-tf', archive], { encoding: 'utf8' })
+    .trim().split(/\r?\n/).sort();
+  assert.deepEqual(contents, ['package/dist/index.js', 'package/dist/styles.css', 'package/package.json']);
   const modules = path.join(consumer, 'node_modules');
   const installed = path.join(modules, '@sankofa', 'ui');
   await mkdir(installed, { recursive: true });
-  execFileSync('tar', ['-xf', path.join(library, packages[0]), '--strip-components=1', '-C', installed]);
+  execFileSync('tar', ['-xf', archive, '--strip-components=1', '-C', installed]);
   const manifest = JSON.parse(await readFile(path.join(installed, 'package.json'), 'utf8'));
   assert.equal(manifest.name, '@sankofa/ui');
-  assert.equal(manifest.version, '0.1.0');
+  assert.equal(manifest.version, packageVersion);
   assert.equal(manifest.private, true);
 
   for (const name of ['react', 'react-dom', 'lucide-react']) {
@@ -56,10 +62,10 @@ try {
     root: consumer,
     configFile: false,
     define: { 'process.env.NODE_ENV': JSON.stringify('production') },
-    esbuild: { jsx: 'automatic' },
+    oxc: { jsx: { runtime: 'automatic' } },
     build: {
       write: false,
-      minify: 'esbuild',
+      minify: true,
       cssCodeSplit: false,
       lib: {
         entry: path.join(consumer, 'portfolio-lab.jsx'),
